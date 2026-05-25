@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Joshua Dei-Alorse · cybersecurity & software portfolio</title>
+  <!-- Font Awesome 6 for consistent icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f5f7fb;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 2rem 1.5rem;
+    }
+
+    /* consistent brand colors: deep navy, cyber blue, clean white */
+    :root {
+      --brand-deep: #0b1c2f;
+      --brand-blue: #0f62fe;
+      --brand-soft: #e9eff7;
+      --card-white: #ffffff;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+    }
+
+    .container {
+      max-width: 1100px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    /* cards & consistent sections */
+    .card {
+      background: var(--card-white);
+      border-radius: 20px;
+      padding: 2rem 2rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border-light);
+      transition: all 0.2s;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 1rem 1rem;
+      }
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b1c2f;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 3px solid var(--brand-blue);
+      padding-bottom: 0.5rem;
+      width: fit-content;
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag {
+      background: #e0e7ff;
+      color: #1e3a8a;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      letter-spacing: 0.3px;
+    }
+
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .profile-pic {
+      width: 130px;
+      height: 130px;
+      background: linear-gradient(135deg, #0f62fe, #0b1c2f);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+      box-shadow: 0 10px 20px rgba(15, 98, 254, 0.25);
+      flex-shrink: 0;
+      border: 4px solid white;
+    }
+
+    .bio-text {
+      font-size: 1.1rem;
+      color: #334155;
+      margin: 1.2rem 0 0.8rem;
+    }
+
+    .highlight-blue {
+      color: var(--brand-blue);
+      font-weight: 600;
+    }
+
+    .btn {
+      background: var(--brand-deep);
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      background: #0f172a;
+    }
+
+    .btn i {
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: var(--brand-blue);
+    }
+
+    .skills span, .tech-list span {
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      border: 1px solid #e2e8f0;
+    }
+
+    .project-item {
+      margin-bottom: 1.8rem;
+    }
+
+    .project-item h3 i {
+      color: var(--brand-blue);
+      margin-right: 0.3rem;
+    }
+
+    .link-icon {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .insight-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .insight-list li {
+      margin-bottom: 0.8rem;
+      display: flex;
+      gap: 0.7rem;
+      align-items: baseline;
+    }
+
+    .insight-list i {
+      color: var(--brand-blue);
+      font-size: 1rem;
+      margin-top: 0.2rem;
+    }
+
+    hr {
+      border: 0.5px solid #e2e8f0;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .video-placeholder {
+      background: #f1f5f9;
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border: 1px dashed #94a3b8;
+    }
+
+    .linkedin-badge {
+      background: #eef2ff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+    }
+
+    .consistent-footer {
+      margin-top: 1rem;
+      color: #475569;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HEADER / INTRO + BIO (combines new bio, GCGO, specialization) -->
+    <div class="card">
+      <div class="profile-header">
+        <div class="profile-pic">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <div style="flex:1">
+          <h1>Joshua Dei-Alorse</h1>
+          <p style="font-size:1.2rem; font-weight:500; color:#0f62fe;">Cybersecurity Engineer · Software Developer</p>
+          <p style="display: flex; gap:1rem; flex-wrap:wrap; margin-top:0.5rem;">
+            <span class="linkedin-badge"><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/joshua-dei-alorse-ba9157236" target="_blank" style="text-decoration:none; color:#0f172a;">LinkedIn</a></span>
+            <span class="linkedin-badge"><i class="fab fa-github"></i> <a href="https://github.com/YoungKing-Joshua" target="_blank" style="text-decoration:none; color:#0f172a;">GitHub</a></span>
+          </p>
+        </div>
+      </div>
+      <div class="bio-text">
+        <p><span class="highlight-blue">Joshua Dei-Alorse</span> is an aspiring software developer and cybersecurity enthusiast with a solid foundation in full‑stack development, data analysis, and backend engineering. Trained at <strong>ALX Holberton School</strong> in Computer Software Engineering and holding Nanodegrees in Full Stack JavaScript & Data Analysis, he builds secure, scalable digital systems.</p>
+        <p style="margin-top:1rem;"><i class="fas fa-bullseye" style="color:#0f62fe; margin-right:0.3rem;"></i> <strong>GCGO that drives me:</strong> <em>“Building secure, reliable, and efficient digital systems that protect users and support innovation in a connected world.”</em> I chose cybersecurity because I care deeply about how systems are protected and how data remains trustworthy.</p>
+      </div>
+    </div>
+
+    <!-- SECTION: SPECIALIZATION + IDEAL JOB + INSIGHTS (Week 10 + extra) -->
+    <div class="grid-2col">
+      <div class="card">
+        <h2><i class="fas fa-shield-haltered"></i> Specialization</h2>
+        <p><span class="tag">Cybersecurity (Primary)</span> <span class="tag" style="background:#dbeafe;">Software Engineering</span></p>
+        <p style="margin-top:1rem;"><strong>Why:</strong> Understanding how systems work under the hood makes security meaningful. My backend and API experience blends perfectly with protecting digital assets.</p>
+        <p style="margin-top:1rem;"><i class="fas fa-briefcase"></i> <strong>Ideal job:</strong> Cybersecurity Engineer / Security Analyst</p>
+      </div>
+      <div class="card">
+        <h2><i class="fas fa-lightbulb"></i> Expert Insights</h2>
+        <ul class="insight-list">
+          <li><i class="fas fa-check-circle"></i> <strong>Strong fundamentals:</strong> networking, OS, software design matter more than tools.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Hands-on labs:</strong> real-world simulations build real competence.</li>
+          <li><i class="fas fa-check-circle"></i> <strong>Continuous learning:</strong> threats evolve — professionals keep updating knowledge.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SKILLS + FUN FACT (consistent brand) -->
+    <div class="card">
+      <h2><i class="fas fa-code"></i> Technical Skills</h2>
+      <div class="skills">
+        <span>JavaScript</span><span>TypeScript</span><span>Python</span><span>C</span>
+        <span>Node.js</span><span>Express</span><span>React</span><span>Docker</span>
+        <span>PostgreSQL</span><span>MongoDB</span><span>REST APIs</span><span>Git/GitHub</span>
+        <span>JWT Auth</span><span>Linux</span><span>HTML/CSS</span><span>Dart</span>
+        <span>Jasmine Testing</span><span>Agile</span><span>Data Analysis</span>
+      </div>
+      <p style="margin-top:1.2rem;"><i class="far fa-smile"></i> <strong>Interesting fact:</strong> I enjoy understanding how systems connect at a deep level — from marine science data patterns to backend architecture.</p>
+    </div>
+
+    <!-- PROJECTS (highlight backend, APIs, security-oriented) -->
+    <div class="card">
+      <h2><i class="fas fa-folder-open"></i> Featured Projects</h2>
+      <div class="project-item">
+        <h3><i class="fas fa-book"></i> E-Library API</h3>
+        <p>RESTful API for digital library · Nest.js, MongoDB, Mongoose. CRUD operations, filters, mark read/unread. <a href="https://github.com/YoungKing-Joshua/E-Library_API" target="_blank" class="link-icon">View <i class="fas fa-external-link-alt"></i></a></p>
+      </div>
+      <div class="project-item">
+        <h3><i class="fas fa-image"></i> Image Processing API</h3>
+        <p>Node.js & TypeScript API with Sharp for resizing/storage. Tested with Jest/Supertest. <a href="https://github.com/YoungKing-Joshua/Image-Processing-API" target="_blank" class="link-icon">View <i class="fas fa-external-link-alt"></i></a></p>
+      </div>
+      <div class="project-item">
+        <h3><i class="fas fa-comments"></i> Chat App (Fullstack)</h3>
+        <p>React + Node.js + ChatEngine. Real-time messaging, elegant UI. <a href="https://github.com/YoungKing-Joshua/React-Chat-App" target="_blank" class="link-icon">View <i class="fas fa-external-link-alt"></i></a></p>
+      </div>
+    </div>
+
+    <!-- ELEVATOR PITCH VIDEO SECTION (placeholder with consistent style) -->
+    <div class="card">
+      <h2><i class="fas fa-video"></i> Elevator Pitch</h2>
+      <div class="video-placeholder">
+        <i class="fas fa-play-circle" style="font-size: 2.5rem; color:#0f62fe;"></i>
+        <div>
+          <strong>Joshua Dei-Alorse · Elevator Pitch</strong><br>
+          <span style="color:#475569;">“Aspiring cybersecurity engineer & software developer passionate about secure systems.”</span><br>
+          <span style="font-size:0.9rem; background:#ffffff; padding:0.2rem 1rem; border-radius:20px; display:inline-block; margin-top:0.3rem;"><i class="fas fa-link"></i> Video available on portfolio (placeholder)</span>
+        </div>
+      </div>
+      <p style="margin-top:0.8rem; font-style:italic;">Hi, I'm Joshua Dei-Alorse, software developer and cybersecurity enthusiast. I combine backend engineering with security mindset to build reliable digital infrastructure.</p>
+    </div>
+
+    <!-- SECTION D: Peer feedback + changes (incorporated as evidence) -->
+    <div class="grid-2col">
+      <div class="card">
+        <h2><i class="fas fa-thumbs-up"></i> Peer Highlights</h2>
+        <ul class="insight-list">
+          <li><i class="fas fa-star"></i> Clear technical background & skills</li>
+          <li><i class="fas fa-star"></i> Strong project experience (APIs, chat app)</li>
+          <li><i class="fas fa-star"></i> Professional layout and structure</li>
+          <li><i class="fas fa-star"></i> Good alignment between skills and career goals</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2><i class="fas fa-pencil-ruler"></i> Improvements Made</h2>
+        <ul class="insight-list">
+          <li><i class="fas fa-check"></i> Strengthened cybersecurity focus across bio</li>
+          <li><i class="fas fa-check"></i> Improved storytelling & career direction</li>
+          <li><i class="fas fa-check"></i> Consistent branding: colors, tone, project selection</li>
+          <li><i class="fas fa-check"></i> Added GCGO and specialization clarity</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SKILLS MAP & REFLECTION (Section E) -->
+    <div class="card">
+      <h2><i class="fas fa-map"></i> Skills Map & Reflection</h2>
+      <p><strong>Updated Skills Map URL:</strong> <a href="#" class="link-icon">[Your shared skills map link] <i class="fas fa-external-link-alt"></i></a> <span style="color:#64748b; font-size:0.9rem;">(visible to anyone with link)</span></p>
+      <hr>
+      <p><i class="fas fa-seedling"></i> <strong>Reflection:</strong> I’ve developed strong backend and API skills, plus new cybersecurity awareness. Compared to the start, I’m far more confident in building real systems and understanding system security. The skills map helped me track growth — I’ll continue using it alongside projects and certifications.</p>
+    </div>
+
+    <!-- FOOTER with consistent brand message -->
+    <div class="consistent-footer">
+      <p>© 2025 Joshua Dei-Alorse · Building secure, reliable digital systems · <i class="fas fa-shield-alt"></i> Cybersecurity & Software Engineering</p>
+      <p style="margin-top:0.3rem;">
+        <a href="https://www.linkedin.com/in/joshua-dei-alorse-ba9157236" target="_blank" style="margin:0 0.5rem; color:#0f172a;"><i class="fab fa-linkedin"></i></a>
+        <a href="https://github.com/YoungKing-Joshua" target="_blank" style="margin:0 0.5rem; color:#0f172a;"><i class="fab fa-github"></i></a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
